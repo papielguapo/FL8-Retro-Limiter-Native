@@ -1,0 +1,125 @@
+{
+  "pluginval_version": "2.0.0",
+  "command": "validate",
+  "target": "FL8 Retro Limiter Native.vst3",
+  "start_time": "2026-12-11T00:05:08.608+01:00",
+  "duration_ms": 1647,
+  "properties": {
+    "plugin_name": "FL8 Retro Limiter Native",
+    "plugin_version": "0.2.0",
+    "plugin_format": "VST3",
+    "plugin_manufacturer": "papielguapo",
+    "strictness_level": "5",
+    "timeout_ms": "60000"
+  },
+  "summary": {
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "errors": 0
+  },
+  "tests": [
+    {
+      "name": "Scan for plugins located in: C:\\Users\\anton\\Documents\\Codex\\2026-12-10\\ha\\outputs\\FL8 Retro Limiter Native\\FL8 Retro Limiter Native.vst3",
+      "status": "passed",
+      "duration_ms": 1,
+      "messages": []
+    },
+    {
+      "name": "Open plugin (cold)",
+      "status": "passed",
+      "duration_ms": 186,
+      "messages": []
+    },
+    {
+      "name": "Open plugin (warm)",
+      "status": "passed",
+      "duration_ms": 162,
+      "messages": []
+    },
+    {
+      "name": "Plugin info",
+      "status": "passed",
+      "duration_ms": 0,
+      "messages": []
+    },
+    {
+      "name": "Plugin programs",
+      "status": "passed",
+      "duration_ms": 0,
+      "messages": []
+    },
+    {
+      "name": "Audio processing",
+      "status": "passed",
+      "duration_ms": 25,
+      "messages": []
+    },
+    {
+      "name": "Plugin state",
+      "status": "passed",
+      "duration_ms": 1,
+      "messages": []
+    },
+    {
+      "name": "Automation",
+      "status": "passed",
+      "duration_ms": 26,
+      "messages": []
+    },
+    {
+      "name": "Automatable Parameters",
+      "status": "passed",
+      "duration_ms": 4,
+      "messages": []
+    },
+    {
+      "name": "auval",
+      "status": "passed",
+      "duration_ms": 1,
+      "messages": []
+    },
+    {
+      "name": "vst3 validator",
+      "status": "passed",
+      "duration_ms": 1064,
+      "messages": []
+    },
+    {
+      "name": "Basic bus",
+      "status": "passed",
+      "duration_ms": 1,
+      "messages": []
+    },
+    {
+      "name": "Listing available buses",
+      "status": "passed",
+      "duration_ms": 13,
+      "messages": []
+    },
+    {
+      "name": "Enabling all buses",
+      "status": "passed",
+      "duration_ms": 0,
+      "messages": []
+    },
+    {
+      "name": "Disabling non-main busses",
+      "status": "passed",
+      "duration_ms": 0,
+      "messages": []
+    },
+    {
+      "name": "Restoring default layout",
+      "status": "passed",
+      "duration_ms": 0,
+      "messages": []
+    },
+    {
+      "name": "Bus layout processing",
+      "status": "passed",
+      "duration_ms": 163,
+      "messages": []
+    }
+  ]
+}

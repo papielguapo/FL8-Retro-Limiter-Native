@@ -1,0 +1,22 @@
+PASS all original exported skin assets load
+Idle limiter skin pixel mismatches: 0
+PASS idle limiter artwork is pixel-identical
+PASS left drag updates normalized gain
+PASS wheel updates gain
+PASS Shift wheel is fine adjustment
+PASS double left click leaves value unchanged and opens no editor
+PASS double right click restores template default
+PASS parameter gesture pairs balanced
+PASS attack curve wheel advances exactly one of eight choices
+PASS Shift curve wheel still changes one discrete choice
+PASS release curve wheel advances one choice
+PASS curve wheel clamps at last choice
+PASS discrete curve gestures remain balanced
+PASS compressor view callback updated
+PASS idle compressor artwork is pixel-identical
+PASS compressor curve wheel advances one choice
+PASS footer exposes both selectors
+PASS footer selectors update resampling and bit depth callbacks
+PASS mouse wheel enabled on resampling and bit-depth boxes
+PASS rescaled window size propagated for persistence
+Failures: 0

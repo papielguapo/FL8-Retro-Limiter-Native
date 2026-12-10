@@ -1,0 +1,29 @@
+PASS native x64 engine starts without FL Studio or worker
+PASS reference fixture 44100
+RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0030921 audioSeconds=0.743039 latency=88
+PASS bit-exact original limiter at 44100 Hz
+PASS limiter latency reported 44100
+PASS reference fixture 48000
+RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0044429 audioSeconds=0.682667 latency=96
+PASS bit-exact original limiter at 48000 Hz
+PASS limiter latency reported 48000
+PASS reference fixture 96000
+RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0037339 audioSeconds=0.341333 latency=192
+PASS bit-exact original limiter at 96000 Hz
+PASS limiter latency reported 96000
+PASS original and VST state serialized
+PASS output depth restored
+PASS editor scale restored with project state
+PASS Hermite retro + 16-bit quantization
+PASS Hermite retro + 24-bit quantization
+PASS resampling quality 1
+PASS resampling quality 2
+PASS resampling quality 3
+PASS resampling quality 4
+PASS resampling quality 5
+PASS resampling quality 6
+PASS resampling quality 7
+PASS resampling quality 8
+PASS resampling quality 9
+PASS native engine stops
+Failures: 0
