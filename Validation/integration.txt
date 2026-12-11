@@ -1,15 +1,15 @@
 PASS native x64 engine starts without FL Studio or worker
 PASS ratio atlas neutral frame matches original COMP artwork
 PASS reference fixture 44100
-RATE 44100 mismatched=0 maxError=0 renderSeconds=0.002359 audioSeconds=0.743039 latency=88
+RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0026077 audioSeconds=0.743039 latency=88
 PASS bit-exact original limiter at 44100 Hz
 PASS limiter latency reported 44100
 PASS reference fixture 48000
-RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0026952 audioSeconds=0.682667 latency=96
+RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0032902 audioSeconds=0.682667 latency=96
 PASS bit-exact original limiter at 48000 Hz
 PASS limiter latency reported 48000
 PASS reference fixture 96000
-RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0028105 audioSeconds=0.341333 latency=192
+RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0029059 audioSeconds=0.341333 latency=192
 PASS bit-exact original limiter at 96000 Hz
 PASS limiter latency reported 96000
 PASS original and VST state serialized
@@ -35,11 +35,29 @@ PASS sample capture preserves transients and true gain extrema
 PASS original analyzer reference data loads
 Analyzer reference maxError=0 columns=457
 PASS input/output and true gain history agree with original FL8 analyzer
+PASS 120 compressor curves match original coordinates bit-for-bit
+PASS gain, ratio and release show their actual physical units
+PASS unitless gain input uses dB
+PASS unitless decimal-comma ratio uses x:1
+PASS unitless knee input uses percent
+PASS unitless release input uses ms
+PASS invalid text does not change a control
+PASS copy-value text preserves all eighteen controls when pasted
 PASS rendered analyzer contains visible waveforms and level lines
+Analyzer pixel mismatches=0
+PASS complete default analyzer is pixel-identical to original
 PASS input display switch changes its stored flag
 PASS analyzer pause control freezes the display
 PASS paused display does not consume new traces
 PASS analyzer resumes reading audio history
 PASS graph wheel changes temporal zoom
 PASS original sidebar zoom control responds to dragging
+PASS middle click restores original temporal zoom
+PASS bottom arrow hides footer without changing scale or width
+PASS value readout remains available while footer is hidden
+PASS double left click resets gain to physical zero dB
+PASS bottom arrow restores footer at previous scale
+PASS double left click resets every control to its physical zero or valid minimum
+Analyzer matrix pixels=784740 mismatched=0
+PASS eleven original analyzer scenes match pixel-for-pixel
 Failures: 0

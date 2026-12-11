@@ -4,9 +4,7 @@ VST3 estéreo para Windows x64 que reconstruye el comportamiento de Fruity Limit
 
 El audio y la interfaz funcionan dentro del proceso del DAW: **sin FL8Worker, sin abrir FL Studio y sin cargar sus DLL originales**.
 
-La versión **0.3.0** añade el visor con áreas de picos, envolvente real de ganancia, escala no lineal y zoom temporal del original. Funcionan los cuatro selectores laterales y la pausa.
-
-La versión **0.2.1** corrige el fondo de los fotogramas del ratio y de los demás knobs de COMP: al moverlos ya no aparecen recortes de la pestaña LIMIT.
+La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escenas verificadas, incluida la curva de COMP. Añade lectura de valores, edición y copia/pegado en unidades físicas, doble clic izquierdo a cero y barra inferior plegable.
 
 ![Fotogramas corregidos del ratio](docs/images/ratio-frames.png)
 
@@ -35,15 +33,25 @@ La versión **0.2.1** corrige el fondo de los fotogramas del ratio y de los dem�
 | Rueda sobre una curva | Avanzar una de sus ocho posiciones |
 | Clic en una curva | Abrir el menú de posiciones 1–8 |
 | Rueda sobre calidad o bits | Cambiar la opción del selector |
+| Doble clic izquierdo | Cero físico: 0 dB, 0 ms, 0 %; ratio 1:1 y curvas en su mínimo 1 |
+| Clic derecho sobre knob o recuadro de valor | Reset, Copy value, Paste value, Edit value… y ajuste de la plantilla |
 | Doble clic derecho | Restablecer el valor inicial de la plantilla |
-| Triángulo superior izquierdo del visor | Pausar o reanudar el historial visual; el audio continúa |
+| Clic izquierdo sobre el gráfico | Pausar o reanudar el historial visual; el audio continúa |
+| Clic central sobre el gráfico | Restablecer el zoom a 50 |
+| Flecha inferior junto a los knobs | Ocultar o mostrar la barra de resampling/bits, conservando el reescalado |
 | Cuatro iconos laterales | Mostrar u ocultar entrada, salida, envolventes y líneas de nivel |
 | Arrastrar el deslizador lateral del visor | Cambiar el zoom temporal |
 | Rueda sobre el visor | Cambiar el zoom temporal en pasos de 5 |
-| Pasar el ratón por el visor | Consultar nivel y tiempo del punto |
+| Pasar el ratón por el visor | Consultar nivel del punto |
 | Esquina inferior derecha | Reescalar la ventana |
 
-El doble clic izquierdo no abre una caja de edición numérica.
+El recuadro junto al knob muestra solo el valor y su unidad; el pie incluye también el nombre del control. Sigue disponible con la barra oculta.
+
+En **Edit value…** y al pegar no hace falta escribir la unidad: `-3` en GAIN significa −3 dB; `120` en REL significa 120 ms; `4.3` en RATIO significa 4.3:1; `25` en KNEE significa 25 %. También se aceptan unidades explícitas y coma decimal. Los valores se ajustan a la resolución nativa del control. Copy value conserva precisión adicional para que el pegado no pierda el ajuste.
+
+![Lectura del valor](docs/images/dialing.png)
+
+![Barra inferior oculta](docs/images/compact.png)
 
 ![Interfaz reescalada al 150 %](docs/images/compressor-150.png)
 
@@ -73,7 +81,7 @@ Se comparó el núcleo nativo con la DLL original ejecutada únicamente como ref
 
 En esos casos, con el remuestreo desactivado y salida de 32-bit float, la comparación es **idéntica muestra por muestra**. La referencia usa buffers temporales alineados a 16 bytes, igual que el núcleo nativo; la alineación afecta al orden de cálculo de algunas rutinas SSE originales. Los resultados y el alcance están en [Validation](Validation).
 
-La interfaz en reposo conserva los recursos visuales de referencia. Los knobs usan 257 fotogramas visuales, manteniendo la resolución completa del parámetro. El visor acumula picos por muestras, toma la ganancia real del núcleo antes del remuestreo y conserva máximos y mínimos de las envolventes. Sus selectores, pausa y zoom temporal tienen acciones nativas; zoom y visibilidad se guardan con el proyecto. Véase [la comparación del visor](Validation/analyzer.md). El dibujo usa un rasterizador nuevo: no se afirma igualdad exhaustiva de cada píxel ni de todas las interacciones del editor original.
+La interfaz en reposo conserva los recursos visuales de referencia. Los knobs usan 257 fotogramas visuales, manteniendo la resolución completa del parámetro. El visor acumula picos por muestras, toma la ganancia real del núcleo antes del remuestreo y conserva máximos y mínimos de las envolventes. Sus selectores, pausa y zoom temporal tienen acciones nativas; zoom y visibilidad se guardan con el proyecto. Véase [la comparación del visor](Validation/analyzer.md). Se reconstruyeron sus rutinas de cobertura, mezcla y suavizado: 11 escenas del visor, 784.740 píxeles, sin diferencias; 120 perfiles de la curva de COMP, 21.240 coordenadas, sin diferencias. Esto describe los casos comprobados, no una prueba exhaustiva de todos los estados posibles.
 
 ## Compilación
 

@@ -11,8 +11,8 @@ struct Trace {
  int count=0;uint64_t sequence=0;int samplesPerColumn=1;double sampleRate=48000;
 };
 // FL8's plot mapping (0048a488), inverse, and time zoom (0048c90c).
-inline float plotY(float amplitude,float height=145.f){return height-height*float(std::log1p(2.*std::max(0.f,amplitude))/(2.*std::log(3.)))-.5f;}
-inline float plotAmplitude(float y,float height=145.f){return float((std::exp((1.-(y+.5)/height)*2.*std::log(3.))-1.)*.5);}
+inline float plotY(float amplitude,float height=145.f){const float ratio=float(std::log(1.+2.*std::max(0.f,amplitude))/std::log(3.));return float(double(height)-double(height)*ratio*.5-.5);}
+inline float plotAmplitude(float y,float height=145.f){const float exponent=float((1.-(double(y)+.5)/height)*2.);const float raised=float(std::exp(std::log(3.)*exponent)-1.);return raised*.5f;}
 inline int plotBucket(double rate,int zoom){return std::max(16,int(std::nearbyint(rate*(.0004125*(std::pow(601.,1.-std::clamp(zoom,0,100)*.01)-1.)+.0025))));}
 class AnalyzerCapture {
  struct Column {std::atomic<float> input{0},output{0},gain{0},gainMin{1000},rms{0},rmsMin{1000};};

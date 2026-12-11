@@ -5,6 +5,9 @@ set(FL8_NATIVE_SKIN_ASSETS
  "${FL8_NATIVE_SKIN_DIR}/Assets/LimiterSkin.png"
  "${FL8_NATIVE_SKIN_DIR}/Assets/CompressorSkin.png"
  "${FL8_NATIVE_SKIN_DIR}/Assets/CleanSkin.png")
+foreach(control Input Output Envelope Levels Pause Zoom)
+ list(APPEND FL8_NATIVE_SKIN_ASSETS "${FL8_NATIVE_SKIN_DIR}/Assets/Analyzer${control}.png")
+endforeach()
 foreach(index RANGE 0 17)
  if(index LESS 10)
   set(name "Knob0${index}.png")

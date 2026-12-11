@@ -1,0 +1,57 @@
+[
+  {
+    "case": "comp-hard",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "comp-negative",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "comp-nohover",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "comp-soft",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "default",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "envelope-only",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "gate",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "input-only",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "levels-only",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "output-only",
+    "mismatched": 0,
+    "bounds": null
+  },
+  {
+    "case": "sat500",
+    "mismatched": 0,
+    "bounds": null
+  }
+]

@@ -24,6 +24,8 @@ struct Callbacks {
  std::function<bool()> getPaused;
  std::function<void(bool)> setPaused;
  std::function<juce::String(int)> valueText;
+ std::function<bool()> getFooterVisible;
+ std::function<void(bool)> setFooterVisible;
 };
 
 class NativeSkin final:public juce::Component,private juce::Timer {
@@ -45,22 +47,31 @@ public:
  bool isPaused()const{return paused;}
  int getDisplayFlags()const{return displayFlags;}
  int getZoom()const{return zoom;}
+ bool isFooterVisible()const{return footerVisible;}
+ void setFooterVisible(bool);
+ std::function<void(bool)> onFooterVisibilityChanged;
+ juce::String getReadout()const;
+ bool applyValueText(int,const juce::String&);
  static const std::array<int,18> defaults;
 private:
  void timerCallback()override;
  int parameterAt(juce::Point<float>)const;
  bool shown(int)const;
- void set(int,int);void reset(int);void begin(int);void end(int);
+ void set(int,int);void reset(int);void resetZero(int);void begin(int);void end(int);
  int value(int)const;
  void drawTrace(juce::Graphics&);
  void showCurveMenu(int);
  void changeZoom(int);
+ void showValue(int);
+ juce::Rectangle<float> valueBox()const;
+ void showParameterMenu(int);
+ void editValue(int);
  Callbacks callbacks;
  juce::Component footer;
  juce::ComboBox quality,bits;
  juce::Label qualityLabel,bitsLabel,rateLabel,statusLabel;
  juce::Image limiterSkin,compressorSkin,cleanSkin;
- std::array<juce::Image,18> knobs;
+ std::array<juce::Image,18> knobs;std::array<juce::Image,6> analyzerControls;int curveMenuGeneration=0;
  Trace trace;
  int zoom=50,displayFlags=15,zoomDragValue=50;
  bool paused=false,zoomDragging=false,graphHover=false;
@@ -68,6 +79,9 @@ private:
  int dragging=-1,dragValue=0;
  float dragY=0,scale=1;
  bool compressorView=false,syncing=false;
+ bool footerVisible=true;
+ int readoutKnob=-1,hoveredKnob=-1;
+ double readoutUntil=0;
  double lastRightTime=0;int lastRightKnob=-1;
 };
 
@@ -77,8 +91,10 @@ class NativeEditor final:public juce::AudioProcessorEditor {
 public:
  NativeEditor(juce::AudioProcessor&,Callbacks);
  void resized()override;
+ void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff353e40));}
  NativeSkin& getSkin(){return skin;}
 private:
+ void updateFooterSize(bool);
  NativeSkin skin;
 };
 }

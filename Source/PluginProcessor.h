@@ -20,7 +20,7 @@ public:
  std::atomic<double>rate{48000};
  std::atomic<float>level{0};
  std::atomic<float>editorScale{1.f};std::atomic<bool>compressorView{false};std::unique_ptr<juce::PropertiesFile>preferences;
- fl8ui::AnalyzerCapture analyzer;std::atomic<int>analyzerZoom{50},analyzerFlags{15};std::atomic<bool>analyzerPaused{false};
+ fl8ui::AnalyzerCapture analyzer;std::atomic<int>analyzerZoom{50},analyzerFlags{15};std::atomic<bool>analyzerPaused{false};std::atomic<bool>footerVisible{true};
 private:
  static juce::AudioProcessorValueTreeState::ParameterLayout layout();
  void parameterChanged(const juce::String&,float)override;

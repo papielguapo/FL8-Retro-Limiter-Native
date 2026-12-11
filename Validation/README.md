@@ -1,6 +1,6 @@
-# Comprobaciones de la versión 0.3.0
+# Comprobaciones de la versión 0.4.0
 
-La versión 0.3.0 incorpora captura de picos y envolventes desde el DSP, escala y zoom medidos en el original, selectores laterales y pausa. `integration.txt` incluye los controles y la comparación numérica del historial con la referencia offline. Los 84 perfiles se repitieron al añadir las señales del visor; el cálculo de salida mantiene cero diferencias.
+La versión 0.4.0 añade la rasterización y la curva de COMP originales, lectura y edición de valores, reset físico a cero y barra plegable. `integration.txt` verifica 11 escenas (784.740 píxeles sin diferencias), 120 curvas (21.240 coordenadas sin diferencias), las unidades y los controles. El núcleo de audio mantiene el cálculo validado en los 84 perfiles.
 
 - `dsp-regression.json`: 84 casos, 84 aprobados y cero muestras diferentes. Son 28 perfiles de parámetros a 44,1, 48 y 96 kHz, con 32.768 frames estéreo por caso.
 - `integration.txt`: procesamiento mediante el AudioProcessor, guardado de parámetros, profundidad de bits, reescalado y todos los modos de remuestreo.
