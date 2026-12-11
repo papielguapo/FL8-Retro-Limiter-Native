@@ -1,4 +1,5 @@
 #include "PluginProcessor.h"
+#include "FL8NativeSkinData.h"
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -11,6 +12,12 @@ static void set(RetroProcessor&p,const char*id,float v){auto*x=p.apvts.getParame
 int main(int argc,char**argv){
  juce::ScopedJuceInitialiser_GUI gui;if(argc!=3){std::cerr<<"Usage: Checks native-dir fixtures-dir\n";return 2;}const juce::File native(juce::String::fromUTF8(argv[1]));const std::string fixtures=argv[2];
  RetroProcessor processor;check(processor.bridge.start(native),"native x64 engine starts without FL Studio or worker");if(!processor.bridge.isAlive()){std::cerr<<processor.bridge.getError()<<std::endl;return 1;}
+ // Regression: the ratio atlas was captured with the LIMIT background instead of COMP.
+ auto artwork=[](const char* name){int n=0;const char* bytes=FL8NativeSkinData::getNamedResource(name,n);return juce::ImageFileFormat::loadFrom(bytes,size_t(n));};
+ auto ratio=artwork("Knob09_png"),compressor=artwork("CompressorSkin_png");
+ int wrongPixels=0;
+ for(int y=0;y<36;y++)for(int x=0;x<42;x++)if(ratio.getPixelAt(x,128*36+y)!=compressor.getPixelAt(166+x,196+y))++wrongPixels;
+ check(wrongPixels==0,"ratio atlas neutral frame matches original COMP artwork");
  set(processor,"quality",0);set(processor,"bits",2);juce::MidiBuffer midi;
  for(int sr:{44100,48000,96000}){
   auto input=read(fixtures+"/input-"+std::to_string(sr)+".f32"),expected=read(fixtures+"/golden-"+std::to_string(sr)+".f32");check(input.size()>0&&input.size()==expected.size(),"reference fixture "+std::to_string(sr));if(input.empty()||input.size()!=expected.size())continue;

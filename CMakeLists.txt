@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(FL8RetroNative VERSION 0.2.0 LANGUAGES C CXX ASM_MASM)
+project(FL8RetroNative VERSION 0.2.1 LANGUAGES C CXX ASM_MASM)
 set(JUCE_PATH "" CACHE PATH "Local JUCE checkout")
 if(NOT JUCE_PATH)
  message(FATAL_ERROR "Specify JUCE_PATH")

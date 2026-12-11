@@ -4,6 +4,10 @@ VST3 estéreo para Windows x64 que reconstruye el comportamiento de Fruity Limit
 
 El audio y la interfaz funcionan dentro del proceso del DAW: **sin FL8Worker, sin abrir FL Studio y sin cargar sus DLL originales**.
 
+La versión **0.2.1** corrige el fondo de los fotogramas del ratio y de los demás knobs de COMP: al moverlos ya no aparecen recortes de la pestaña LIMIT.
+
+![Fotogramas corregidos del ratio](docs/images/ratio-frames.png)
+
 ![Vista del limitador](docs/images/limiter.png)
 
 ## Funciones
