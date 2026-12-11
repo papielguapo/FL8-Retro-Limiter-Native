@@ -2,6 +2,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include "Bridge.h"
 #include "FLResamplingEngine.h"
+#include "AnalyzerData.h"
 class RetroProcessor:public juce::AudioProcessor,private juce::AudioProcessorValueTreeState::Listener {
 public:
  RetroProcessor();~RetroProcessor()override;
@@ -19,8 +20,7 @@ public:
  std::atomic<double>rate{48000};
  std::atomic<float>level{0};
  std::atomic<float>editorScale{1.f};std::atomic<bool>compressorView{false};std::unique_ptr<juce::PropertiesFile>preferences;
- std::array<std::atomic<float>,256>inputTrace{},outputTrace{},gainTrace{};
- std::atomic<uint64_t>traceWrite{0};
+ fl8ui::AnalyzerCapture analyzer;std::atomic<int>analyzerZoom{50},analyzerFlags{15};std::atomic<bool>analyzerPaused{false};
 private:
  static juce::AudioProcessorValueTreeState::ParameterLayout layout();
  void parameterChanged(const juce::String&,float)override;

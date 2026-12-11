@@ -24,9 +24,9 @@ void Engine::update(const Settings&s,double sr,bool detectorReset,bool gateReset
 }
 void Engine::reset(){std::fill(delay.begin(),delay.end(),0.f);delayPos=0;for(auto&stage:settings.releaseStages)stage.memory=0;for(auto&stage:settings.compStages)stage.memory=0;for(auto&stage:settings.smoothingStages)stage.memory=1;gateMemory=1;tail=-0x3fffffff;}
 void Engine::process(const float*in,float*out,int n){
- if(n<=0)return;memcpy(out,in,size_t(n)*8);bool silent=true;for(int i=0;i<n*2;i++)if(in[i]!=0.f){silent=false;break;}if(silent)tail-=n;else tail=int(sampleRate*1.5)+settings.delay;if(tail<=-n){if(tail>-0x3fffffff)reset();tail=-0x3fffffff;return;}
- peak.process(in,peaks.data(),n);std::fill(gain.begin(),gain.begin()+n,settings.gain);
- if(settings.compEnabled){rms.process(in,gain.data(),n);for(auto&stage:settings.compStages)fl8Envelope(&stage,gain.data(),n);int count=0;for(int i=0;i<n;i++)if(gain[i]>settings.compThreshold){scratch[count]=std::min(gain[i],settings.compMax);indices[count++]=i;}
+ display.active=false;if(n<=0)return;for(int i=0;i<n;i++){display.input[i]=display.output[i]=display.rms[i]=0;display.gain[i]=settings.gain;}memcpy(out,in,size_t(n)*8);bool silent=true;for(int i=0;i<n*2;i++)if(in[i]!=0.f){silent=false;break;}if(silent)tail-=n;else tail=int(sampleRate*1.5)+settings.delay;if(tail<=-n){if(tail>-0x3fffffff)reset();tail=-0x3fffffff;return;}
+ display.active=true;peak.process(in,peaks.data(),n);std::fill(gain.begin(),gain.begin()+n,settings.gain);
+ if(settings.compEnabled){rms.process(in,gain.data(),n);for(auto&stage:settings.compStages)fl8Envelope(&stage,gain.data(),n);for(int i=0;i<n;i++)display.rms[i]=gain[i];int count=0;for(int i=0;i<n;i++)if(gain[i]>settings.compThreshold){scratch[count]=std::min(gain[i],settings.compMax);indices[count++]=i;}
   for(int j=0;j<count;j++)gain[j]=scratch[j];ippLog10A24(gain.data(),count);for(int j=0;j<count;j++){gain[j]*=20.f;gain[j]-=settings.compThresholdDb;}
   if(settings.kneeSign!=0){for(int j=0;j<count;j++)scratch[j]=gain[j]+1.f;
    if(settings.kneeSign>0){for(int j=0;j<count;j++){scratch[j]*=settings.knee;scratch[j]+=1.f;}ippLn32(scratch.data(),count,0);for(int j=0;j<count;j++)scratch[j]*=settings.kneeMultiplier;}
@@ -41,6 +41,7 @@ void Engine::process(const float*in,float*out,int n){
  float gateCut=std::min(settings.limiterCeiling,settings.gateThreshold);
  for(int i=0;i<n;i++){float v=gain[i];float p=peaks[i];if(float(p*v)>settings.limiterCeiling)v=settings.limiterCeiling/p;if(p<gateCut)v=float((double(gateMemory)-settings.gateGain)*settings.gateRelease+settings.gateGain);gateMemory=v;peaks[i]=v;}
  for(auto&stage:settings.smoothingStages)fl8Envelope(&stage,peaks.data(),n);
- for(int i=0;i<n;i++)for(int c=0;c<2;c++){float x=out[2*i+c]*peaks[i];if(settings.softEnabled&&std::abs(x)>settings.saturationThreshold){float a=float((1.-std::exp((double(settings.saturationThreshold)-std::abs(x))*settings.saturationInverse))*settings.saturationRange+settings.saturationThreshold);x=std::copysign(a,x);}else if(!settings.softEnabled)x=std::clamp(x,-settings.ceiling,settings.ceiling);out[2*i+c]=x;}
+ for(int i=0;i<n;i++){display.input[i]=std::max(std::abs(out[2*i]),std::abs(out[2*i+1]))*settings.gain;display.gain[i]=peaks[i];}
+ for(int i=0;i<n;i++)for(int c=0;c<2;c++){float x=out[2*i+c]*peaks[i];if(settings.softEnabled&&std::abs(x)>settings.saturationThreshold){float a=float((1.-std::exp((double(settings.saturationThreshold)-std::abs(x))*settings.saturationInverse))*settings.saturationRange+settings.saturationThreshold);x=std::copysign(a,x);}else if(!settings.softEnabled)x=std::clamp(x,-settings.ceiling,settings.ceiling);out[2*i+c]=x;display.output[i]=std::max(display.output[i],std::abs(x));}
 }
 }

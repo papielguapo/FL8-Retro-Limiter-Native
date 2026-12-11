@@ -2,13 +2,9 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <array>
 #include <functional>
+#include "../Source/AnalyzerData.h"
 
 namespace fl8ui {
-struct Trace {
- static constexpr int capacity=256;
- std::array<float,capacity> input{},output{},gain{};
- int count=0;
-};
 struct Callbacks {
  // Parameters use the same normalized 0..65536 range as the original FL SDK.
  std::function<int(int)> getParameter;
@@ -23,6 +19,10 @@ struct Callbacks {
  std::function<bool()> getCompressorView;
  std::function<void(bool)> setCompressorView;
  std::function<void(Trace&)> readTrace;
+ std::function<int()> getZoom,getDisplayFlags;
+ std::function<void(int)> setZoom,setDisplayFlags;
+ std::function<bool()> getPaused;
+ std::function<void(bool)> setPaused;
  std::function<juce::String(int)> valueText;
 };
 
@@ -37,10 +37,14 @@ public:
  void mouseDrag(const juce::MouseEvent&)override;
  void mouseDoubleClick(const juce::MouseEvent&)override;
  void mouseMove(const juce::MouseEvent&)override;
+ void mouseExit(const juce::MouseEvent&)override;
  void mouseWheelMove(const juce::MouseEvent&,const juce::MouseWheelDetails&)override;
  bool assetsLoaded()const;
  void setCompressorView(bool);
  bool getCompressorView()const{return compressorView;}
+ bool isPaused()const{return paused;}
+ int getDisplayFlags()const{return displayFlags;}
+ int getZoom()const{return zoom;}
  static const std::array<int,18> defaults;
 private:
  void timerCallback()override;
@@ -50,6 +54,7 @@ private:
  int value(int)const;
  void drawTrace(juce::Graphics&);
  void showCurveMenu(int);
+ void changeZoom(int);
  Callbacks callbacks;
  juce::Component footer;
  juce::ComboBox quality,bits;
@@ -57,6 +62,9 @@ private:
  juce::Image limiterSkin,compressorSkin,cleanSkin;
  std::array<juce::Image,18> knobs;
  Trace trace;
+ int zoom=50,displayFlags=15,zoomDragValue=50;
+ bool paused=false,zoomDragging=false,graphHover=false;
+ juce::Point<float> graphMouse;
  int dragging=-1,dragValue=0;
  float dragY=0,scale=1;
  bool compressorView=false,syncing=false;

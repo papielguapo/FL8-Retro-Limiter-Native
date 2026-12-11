@@ -16,6 +16,7 @@ public:
  juce::String getError()const{return {};}
  int getValue(int i)const{return values[i].load();}
  int getLatency()const{return latency.load();}
+ const fl8native::Engine::Display& getDisplay()const{return engine.getDisplay();}
  template<typename Before=NoOp,typename After=NoOp>bool call(fl8::Command command,Before before={},After after={}){
   const juce::ScopedLock guard(lock);if(!alive)return false;before(*shared);uint32_t mask=shared->mask;shared->mask=0;
   if(mask){auto raw=coefficients.raw;for(int i=0;i<18;i++)if(mask&(1u<<i))raw[i]=fl8native::fromNormalized(i,shared->desired[i]);coefficients.update(rate,raw);engine.update(fl8native::toDspSettings(coefficients),rate,(mask&((1u<<3)|(1u<<4)|(1u<<7)|(1u<<14)))!=0,coefficients.gateReset);synchronize();}

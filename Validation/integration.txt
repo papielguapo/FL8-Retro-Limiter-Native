@@ -1,20 +1,21 @@
 PASS native x64 engine starts without FL Studio or worker
 PASS ratio atlas neutral frame matches original COMP artwork
 PASS reference fixture 44100
-RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0021385 audioSeconds=0.743039 latency=88
+RATE 44100 mismatched=0 maxError=0 renderSeconds=0.002359 audioSeconds=0.743039 latency=88
 PASS bit-exact original limiter at 44100 Hz
 PASS limiter latency reported 44100
 PASS reference fixture 48000
-RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0019446 audioSeconds=0.682667 latency=96
+RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0026952 audioSeconds=0.682667 latency=96
 PASS bit-exact original limiter at 48000 Hz
 PASS limiter latency reported 48000
 PASS reference fixture 96000
-RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0020805 audioSeconds=0.341333 latency=192
+RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0028105 audioSeconds=0.341333 latency=192
 PASS bit-exact original limiter at 96000 Hz
 PASS limiter latency reported 96000
 PASS original and VST state serialized
 PASS output depth restored
 PASS editor scale restored with project state
+PASS analyzer zoom and visibility restored with project state
 PASS Hermite retro + 16-bit quantization
 PASS Hermite retro + 24-bit quantization
 PASS resampling quality 1
@@ -27,4 +28,18 @@ PASS resampling quality 7
 PASS resampling quality 8
 PASS resampling quality 9
 PASS native engine stops
+PASS original nonlinear display scale, unity and +12 dB
+PASS display cursor uses inverse original scale
+PASS original temporal zoom mapping
+PASS sample capture preserves transients and true gain extrema
+PASS original analyzer reference data loads
+Analyzer reference maxError=0 columns=457
+PASS input/output and true gain history agree with original FL8 analyzer
+PASS rendered analyzer contains visible waveforms and level lines
+PASS input display switch changes its stored flag
+PASS analyzer pause control freezes the display
+PASS paused display does not consume new traces
+PASS analyzer resumes reading audio history
+PASS graph wheel changes temporal zoom
+PASS original sidebar zoom control responds to dragging
 Failures: 0

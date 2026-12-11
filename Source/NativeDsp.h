@@ -25,7 +25,10 @@ class Engine {
 public:
  Engine();void configure(const Settings&,double);void update(const Settings&,double,bool=false,bool=false);void reset();void process(const float*,float*,int);int getLatency()const{return settings.delay;}
  const Settings& getSettings()const{return settings;}
+ struct Display {bool active=false;std::array<float,8192> input{},output{},gain{},rms{};};
+ const Display& getDisplay()const{return display;}
 private:Settings settings;double sampleRate=48000;PeakDetector peak;RmsDetector rms;std::vector<float>delay;size_t delayPos=0;float gateMemory=1;int tail=-0x3fffffff;
+ Display display;
  alignas(16) std::array<float,8192>peaks{};
  alignas(16) std::array<float,8192>gain{};
  alignas(16) std::array<float,8192>scratch{};

@@ -11,18 +11,21 @@ try {
     $sourceBinary = Join-Path $source $binaryEntry.file
     $digest = (Get-FileHash -LiteralPath $sourceBinary -Algorithm SHA256).Hash
     if ($digest -ne $binaryEntry.sha256) { throw 'El SHA-256 del binario no coincide con el manifiesto.' }
-    if ((Test-Path -LiteralPath $destination) -and -not (Test-Path -LiteralPath $destination -PathType Container)) {
-        throw 'El destino existe como archivo. Se ha conservado sin modificar.'
-    }
+    $flatInstallation = Test-Path -LiteralPath $destination -PathType Leaf
+    $installedBinary = Join-Path $destination $binaryEntry.file
     if (Test-Path -LiteralPath $destination) {
         $backup = Join-Path $PSScriptRoot ('Backups/' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '/' + $product)
         New-Item -ItemType Directory -Path (Split-Path -Parent $backup) -Force | Out-Null
         Copy-Item -LiteralPath $destination -Destination $backup -Recurse -Force
-        Copy-Item -LiteralPath (Join-Path $source 'Contents') -Destination $destination -Recurse -Force
+        if ($flatInstallation) {
+            Copy-Item -LiteralPath $sourceBinary -Destination $destination -Force
+            $installedBinary = $destination
+        } else {
+            Copy-Item -LiteralPath (Join-Path $source 'Contents') -Destination $destination -Recurse -Force
+        }
     } else {
         Copy-Item -LiteralPath $source -Destination $destination -Recurse -Force
     }
-    $installedBinary = Join-Path $destination $binaryEntry.file
     $installedDigest = (Get-FileHash -LiteralPath $installedBinary -Algorithm SHA256).Hash
     if ($installedDigest -ne $digest) { throw 'El archivo instalado no coincide con el validado.' }
     @{ success = $true; product = $manifest.product; version = $manifest.version; destination = $destination; sha256 = $installedDigest } |

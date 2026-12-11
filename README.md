@@ -4,6 +4,8 @@ VST3 estéreo para Windows x64 que reconstruye el comportamiento de Fruity Limit
 
 El audio y la interfaz funcionan dentro del proceso del DAW: **sin FL8Worker, sin abrir FL Studio y sin cargar sus DLL originales**.
 
+La versión **0.3.0** añade el visor con áreas de picos, envolvente real de ganancia, escala no lineal y zoom temporal del original. Funcionan los cuatro selectores laterales y la pausa.
+
 La versión **0.2.1** corrige el fondo de los fotogramas del ratio y de los demás knobs de COMP: al moverlos ya no aparecen recortes de la pestaña LIMIT.
 
 ![Fotogramas corregidos del ratio](docs/images/ratio-frames.png)
@@ -19,6 +21,8 @@ La versión **0.2.1** corrige el fondo de los fotogramas del ratio y de los dem�
 - Frecuencia de muestreo proporcionada por el DAW y compensación de latencia.
 - Interfaz con vistas de limitador y compresor; tamaño recordado entre aperturas.
 
+![Visor con audio](docs/images/analyzer.png)
+
 ![Vista del compresor](docs/images/compressor.png)
 
 ## Controles
@@ -32,6 +36,11 @@ La versión **0.2.1** corrige el fondo de los fotogramas del ratio y de los dem�
 | Clic en una curva | Abrir el menú de posiciones 1–8 |
 | Rueda sobre calidad o bits | Cambiar la opción del selector |
 | Doble clic derecho | Restablecer el valor inicial de la plantilla |
+| Triángulo superior izquierdo del visor | Pausar o reanudar el historial visual; el audio continúa |
+| Cuatro iconos laterales | Mostrar u ocultar entrada, salida, envolventes y líneas de nivel |
+| Arrastrar el deslizador lateral del visor | Cambiar el zoom temporal |
+| Rueda sobre el visor | Cambiar el zoom temporal en pasos de 5 |
+| Pasar el ratón por el visor | Consultar nivel y tiempo del punto |
 | Esquina inferior derecha | Reescalar la ventana |
 
 El doble clic izquierdo no abre una caja de edición numérica.
@@ -64,7 +73,7 @@ Se comparó el núcleo nativo con la DLL original ejecutada únicamente como ref
 
 En esos casos, con el remuestreo desactivado y salida de 32-bit float, la comparación es **idéntica muestra por muestra**. La referencia usa buffers temporales alineados a 16 bytes, igual que el núcleo nativo; la alineación afecta al orden de cálculo de algunas rutinas SSE originales. Los resultados y el alcance están en [Validation](Validation).
 
-La interfaz en reposo conserva los recursos visuales de referencia. Los knobs usan 257 fotogramas visuales, manteniendo la resolución completa del parámetro. Las trazas del analizador se dibujan con código nativo; los iconos laterales y de zoom del analizador todavía son visuales.
+La interfaz en reposo conserva los recursos visuales de referencia. Los knobs usan 257 fotogramas visuales, manteniendo la resolución completa del parámetro. El visor acumula picos por muestras, toma la ganancia real del núcleo antes del remuestreo y conserva máximos y mínimos de las envolventes. Sus selectores, pausa y zoom temporal tienen acciones nativas; zoom y visibilidad se guardan con el proyecto. Véase [la comparación del visor](Validation/analyzer.md). El dibujo usa un rasterizador nuevo: no se afirma igualdad exhaustiva de cada píxel ni de todas las interacciones del editor original.
 
 ## Compilación
 

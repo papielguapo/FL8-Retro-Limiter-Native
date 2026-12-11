@@ -2,11 +2,11 @@
   "pluginval_version": "2.0.0",
   "command": "validate",
   "target": "FL8 Retro Limiter Native.vst3",
-  "start_time": "2026-12-11T02:10:56.362+01:00",
-  "duration_ms": 1860,
+  "start_time": "2026-12-11T11:39:12.608+01:00",
+  "duration_ms": 1203,
   "properties": {
     "plugin_name": "FL8 Retro Limiter Native",
-    "plugin_version": "0.2.1",
+    "plugin_version": "0.3.0",
     "plugin_format": "VST3",
     "plugin_manufacturer": "papielguapo",
     "strictness_level": "5",
@@ -28,13 +28,13 @@
     {
       "name": "Open plugin (cold)",
       "status": "passed",
-      "duration_ms": 246,
+      "duration_ms": 206,
       "messages": []
     },
     {
       "name": "Open plugin (warm)",
       "status": "passed",
-      "duration_ms": 165,
+      "duration_ms": 158,
       "messages": []
     },
     {
@@ -52,7 +52,7 @@
     {
       "name": "Audio processing",
       "status": "passed",
-      "duration_ms": 24,
+      "duration_ms": 15,
       "messages": []
     },
     {
@@ -64,7 +64,7 @@
     {
       "name": "Automation",
       "status": "passed",
-      "duration_ms": 28,
+      "duration_ms": 13,
       "messages": []
     },
     {
@@ -82,7 +82,7 @@
     {
       "name": "vst3 validator",
       "status": "passed",
-      "duration_ms": 1212,
+      "duration_ms": 640,
       "messages": []
     },
     {
@@ -94,7 +94,7 @@
     {
       "name": "Listing available buses",
       "status": "passed",
-      "duration_ms": 15,
+      "duration_ms": 5,
       "messages": []
     },
     {
@@ -118,7 +118,7 @@
     {
       "name": "Bus layout processing",
       "status": "passed",
-      "duration_ms": 163,
+      "duration_ms": 159,
       "messages": []
     }
   ]
