@@ -4,11 +4,7 @@ VST3 estéreo para Windows x64 que reconstruye el comportamiento de Fruity Limit
 
 El audio y la interfaz funcionan dentro del proceso del DAW: **sin FL8Worker, sin abrir FL Studio y sin cargar sus DLL originales**.
 
-La versión **0.4.2** mantiene la curva de transferencia y la línea THRES visibles al seleccionar COMP, incluso sin pasar el ratón. También cambia los gestos: doble clic izquierdo para editar; doble clic derecho o botón central para resetear a cero físico.
-
-La versión **0.4.1** coloca una lectura compacta bajo el control seleccionado, sin el nombre del parámetro.
-
-La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escenas verificadas, incluida la curva de COMP. Añade lectura de valores, edición y copia/pegado en unidades físicas, doble clic izquierdo a cero y barra inferior plegable.
+La versión **0.4.3** permite escribir directamente en el recuadro pequeño bajo el control, sin abrir ventanas. La curva de COMP aparece al pasar el ratón por el visor o al ajustar THRES, KNEE y RATIO.
 
 ![Fotogramas corregidos del ratio](docs/images/ratio-frames.png)
 
@@ -25,7 +21,7 @@ La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escena
 
 ![Visor con audio](docs/images/analyzer.png)
 
-En COMP, la curva de transferencia y el umbral permanecen visibles; responden a THRES, KNEE y RATIO sin necesidad de hover.
+En COMP, la línea horizontal THRES permanece visible. La curva de transferencia aparece al pasar el ratón por el visor o mientras se ajustan THRES, KNEE o RATIO, incluyendo su edición numérica.
 
 ![Curva visible en COMP](docs/images/comp-curve.png)
 
@@ -41,7 +37,8 @@ En COMP, la curva de transferencia y el umbral permanecen visibles; responden a 
 | Rueda sobre una curva | Avanzar una de sus ocho posiciones |
 | Clic en una curva | Abrir el menú de posiciones 1–8 |
 | Rueda sobre calidad o bits | Cambiar la opción del selector |
-| Doble clic izquierdo | Editar el valor; la unidad es opcional |
+| Doble clic izquierdo | Escribir en el recuadro pequeño bajo el control; la unidad es opcional |
+| Enter / Escape en el recuadro | Confirmar / cancelar la edición |
 | Clic derecho sobre knob o recuadro de valor | Reset, Copy value, Paste value, Edit value… y ajuste de la plantilla |
 | Doble clic derecho o pulsar la rueda sobre un control | Cero físico: 0 dB, 0 ms, 0 %; ratio 1:1 y curvas en su mínimo 1 |
 | Clic izquierdo sobre el gráfico | Pausar o reanudar el historial visual; el audio continúa |
@@ -55,7 +52,9 @@ En COMP, la curva de transferencia y el umbral permanecen visibles; responden a 
 
 El recuadro pequeño bajo el control seleccionado muestra solo el valor y su unidad. La lectura no incluye el nombre del control y sigue disponible con la barra oculta.
 
-En **Edit value…** y al pegar no hace falta escribir la unidad: `-3` en GAIN significa −3 dB; `120` en REL significa 120 ms; `4.3` en RATIO significa 4.3:1; `25` en KNEE significa 25 %. También se aceptan unidades explícitas y coma decimal. Los valores se ajustan a la resolución nativa del control. Copy value conserva precisión adicional para que el pegado no pierda el ajuste.
+**Edit value…** activa el mismo recuadro, sin ventana aparte. Al escribir o pegar no hace falta añadir la unidad: `-3` en GAIN significa −3 dB; `120` en REL significa 120 ms; `4.3` en RATIO significa 4.3:1; `25` en KNEE significa 25 %. También se aceptan unidades explícitas y coma decimal. Los valores se ajustan a la resolución nativa del control. Copy value conserva precisión adicional para que el pegado no pierda el ajuste.
+
+![Edición directamente bajo el knob](docs/images/inline-edit.png)
 
 ![Lectura del valor](docs/images/dialing.png)
 

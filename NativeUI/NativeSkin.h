@@ -26,13 +26,13 @@ struct Callbacks {
  std::function<juce::String(int)> valueText;
  std::function<bool()> getFooterVisible;
  std::function<void(bool)> setFooterVisible;
- std::function<void(int)> editValueRequested;
 };
 
 class NativeSkin final:public juce::Component,private juce::Timer {
 public:
  static constexpr int logicalWidth=558,logicalHeight=397;
  explicit NativeSkin(Callbacks);
+ ~NativeSkin()override;
  void paint(juce::Graphics&)override;
  void resized()override;
  void mouseDown(const juce::MouseEvent&)override;
@@ -53,6 +53,7 @@ public:
  std::function<void(bool)> onFooterVisibilityChanged;
  juce::String getReadout()const;
  bool applyValueText(int,const juce::String&);
+ bool isTransferCurveVisible()const;
  static const std::array<int,18> defaults;
 private:
  void timerCallback()override;
@@ -68,10 +69,22 @@ private:
  void showParameterMenu(int);
  void editValue(int);
  void requestEdit(int);
+ void finishInlineEdit(bool commit,bool focusLost=false);
+ void positionValueEditor();
  Callbacks callbacks;
  juce::Component footer;
  juce::ComboBox quality,bits;
  juce::Label qualityLabel,bitsLabel,rateLabel,statusLabel;
+ struct InlineValueEditor final:juce::TextEditor {
+  bool keyPressed(const juce::KeyPress& key)override {
+   if(key.isKeyCode(juce::KeyPress::returnKey)){if(onReturnKey)onReturnKey();return true;}
+   if(key.isKeyCode(juce::KeyPress::escapeKey)){if(onEscapeKey)onEscapeKey();return true;}
+   return juce::TextEditor::keyPressed(key);
+  }
+ } valueEditor;
+ int editingKnob=-1;
+ juce::String editInitialText;
+ double curveAdjustUntil=0;
  juce::Image limiterSkin,compressorSkin,cleanSkin;
  std::array<juce::Image,18> knobs;std::array<juce::Image,6> analyzerControls;int curveMenuGeneration=0;
  Trace trace;

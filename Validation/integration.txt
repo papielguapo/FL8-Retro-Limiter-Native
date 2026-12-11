@@ -1,15 +1,15 @@
 PASS native x64 engine starts without FL Studio or worker
 PASS ratio atlas neutral frame matches original COMP artwork
 PASS reference fixture 44100
-RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0022081 audioSeconds=0.743039 latency=88
+RATE 44100 mismatched=0 maxError=0 renderSeconds=0.002487 audioSeconds=0.743039 latency=88
 PASS bit-exact original limiter at 44100 Hz
 PASS limiter latency reported 44100
 PASS reference fixture 48000
-RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0022381 audioSeconds=0.682667 latency=96
+RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0021695 audioSeconds=0.682667 latency=96
 PASS bit-exact original limiter at 48000 Hz
 PASS limiter latency reported 48000
 PASS reference fixture 96000
-RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0025183 audioSeconds=0.341333 latency=192
+RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0023959 audioSeconds=0.341333 latency=192
 PASS bit-exact original limiter at 96000 Hz
 PASS limiter latency reported 96000
 PASS original and VST state serialized
@@ -46,7 +46,7 @@ PASS copy-value text preserves all eighteen controls when pasted
 PASS rendered analyzer contains visible waveforms and level lines
 Analyzer pixel mismatches=0
 PASS complete default analyzer is pixel-identical to original
-PASS COMP transfer curve and threshold stay visible without hover
+PASS COMP curve appears on graph hover while threshold stays visible
 PASS input display switch changes its stored flag
 PASS analyzer pause control freezes the display
 PASS paused display does not consume new traces
@@ -56,10 +56,24 @@ PASS original sidebar zoom control responds to dragging
 PASS middle click restores original temporal zoom
 PASS bottom arrow hides footer without changing scale or width
 PASS value readout remains available while footer is hidden
-PASS double left click requests value editing without resetting
+PASS double left click edits inside the small box below the knob
+PASS Enter commits a unitless value without opening a dialog
+PASS Escape cancels inline editing
+PASS invalid input stays in the box without changing audio
 PASS double right click resets gain to physical zero dB
 PASS bottom arrow restores footer at previous scale
 PASS middle button resets every control to its physical zero or valid minimum
+PASS COMP curve is hidden while idle
+PASS graph hover reveals the COMP curve
+PASS dragging a transfer control reveals the curve
+PASS curve hides after releasing a transfer control
+PASS dragging a transfer control reveals the curve
+PASS curve hides after releasing a transfer control
+PASS dragging a transfer control reveals the curve
+PASS curve hides after releasing a transfer control
+PASS inline THRES editing reveals the curve
+PASS curve hides after cancelling inline editing
+PASS editing and reset gestures stay balanced
 Analyzer matrix pixels=784740 mismatched=0
-PASS analyzer reference scenes match, including persistent COMP curve
+PASS eleven original analyzer scenes match pixel-for-pixel
 Failures: 0

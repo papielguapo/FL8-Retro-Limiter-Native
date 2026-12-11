@@ -1,4 +1,4 @@
-# Visor nativo 0.4.2
+# Visor nativo 0.4.3
 
 La referencia se obtuvo ejecutando únicamente en una herramienta offline la DLL original de FL 8 (SHA-256 `b7f9f108dc8965ad66b675b4b2d73967c713e0399bc830785f8f7ee290d4e55b`). El plugin distribuido no la carga ni necesita un worker.
 
@@ -24,4 +24,6 @@ Las lecturas con unidades, doble clic izquierdo para editar y doble clic derecho
 
 La igualdad visual se establece en el tamaño lógico original para estas referencias concretas. No se afirma una enumeración exhaustiva de todas las entradas IEEE-754, estados, escalas del escritorio o comportamientos del wrapper de cada DAW.
 
-En 0.4.2, por petición del usuario, la curva y el umbral permanecen visibles en COMP sin hover. El caso `comp-nohover` se compara con la referencia original `comp-soft` con hover, que contiene los mismos parámetros; el resto conserva su referencia original. La visibilidad permanente es una ampliación deliberada del comportamiento de FL 8.
+En 0.4.3, la curva aparece con hover sobre el visor o mientras se arrastra, se usa la rueda o se edita THRES/KNEE/RATIO. En reposo queda oculta. La línea horizontal THRES conserva su visibilidad. El caso `comp-nohover` vuelve a compararse con su propia referencia original.
+
+La edición es un TextEditor hijo de NativeSkin, limitado al mismo recuadro bajo el control. Las pruebas ejercitan las teclas Enter y Escape, el rechazo de entradas no válidas, la posición y altura de la caja, el balance de gestos y la aparición/desaparición de la curva. No se crea AlertWindow ni otra ventana modal para editar.
