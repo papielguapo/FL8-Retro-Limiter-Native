@@ -26,6 +26,7 @@ struct Callbacks {
  std::function<juce::String(int)> valueText;
  std::function<bool()> getFooterVisible;
  std::function<void(bool)> setFooterVisible;
+ std::function<void(int)> editValueRequested;
 };
 
 class NativeSkin final:public juce::Component,private juce::Timer {
@@ -66,6 +67,7 @@ private:
  juce::Rectangle<float> valueBox()const;
  void showParameterMenu(int);
  void editValue(int);
+ void requestEdit(int);
  Callbacks callbacks;
  juce::Component footer;
  juce::ComboBox quality,bits;

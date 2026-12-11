@@ -1,4 +1,4 @@
-# Comprobaciones de la versión 0.4.1
+# Comprobaciones de la versión 0.4.2
 
 La versión 0.4.0 añade la rasterización y la curva de COMP originales, lectura y edición de valores, reset físico a cero y barra plegable. `integration.txt` verifica 11 escenas (784.740 píxeles sin diferencias), 120 curvas (21.240 coordenadas sin diferencias), las unidades y los controles. El núcleo de audio mantiene el cálculo validado en los 84 perfiles.
 

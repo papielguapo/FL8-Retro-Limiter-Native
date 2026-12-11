@@ -1,15 +1,15 @@
 PASS native x64 engine starts without FL Studio or worker
 PASS ratio atlas neutral frame matches original COMP artwork
 PASS reference fixture 44100
-RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0026356 audioSeconds=0.743039 latency=88
+RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0022081 audioSeconds=0.743039 latency=88
 PASS bit-exact original limiter at 44100 Hz
 PASS limiter latency reported 44100
 PASS reference fixture 48000
-RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0025653 audioSeconds=0.682667 latency=96
+RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0022381 audioSeconds=0.682667 latency=96
 PASS bit-exact original limiter at 48000 Hz
 PASS limiter latency reported 48000
 PASS reference fixture 96000
-RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0023355 audioSeconds=0.341333 latency=192
+RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0025183 audioSeconds=0.341333 latency=192
 PASS bit-exact original limiter at 96000 Hz
 PASS limiter latency reported 96000
 PASS original and VST state serialized
@@ -46,6 +46,7 @@ PASS copy-value text preserves all eighteen controls when pasted
 PASS rendered analyzer contains visible waveforms and level lines
 Analyzer pixel mismatches=0
 PASS complete default analyzer is pixel-identical to original
+PASS COMP transfer curve and threshold stay visible without hover
 PASS input display switch changes its stored flag
 PASS analyzer pause control freezes the display
 PASS paused display does not consume new traces
@@ -55,9 +56,10 @@ PASS original sidebar zoom control responds to dragging
 PASS middle click restores original temporal zoom
 PASS bottom arrow hides footer without changing scale or width
 PASS value readout remains available while footer is hidden
-PASS double left click resets gain to physical zero dB
+PASS double left click requests value editing without resetting
+PASS double right click resets gain to physical zero dB
 PASS bottom arrow restores footer at previous scale
-PASS double left click resets every control to its physical zero or valid minimum
+PASS middle button resets every control to its physical zero or valid minimum
 Analyzer matrix pixels=784740 mismatched=0
-PASS eleven original analyzer scenes match pixel-for-pixel
+PASS analyzer reference scenes match, including persistent COMP curve
 Failures: 0

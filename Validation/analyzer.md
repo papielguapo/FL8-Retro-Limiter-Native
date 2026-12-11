@@ -1,4 +1,4 @@
-# Visor nativo 0.4.1
+# Visor nativo 0.4.2
 
 La referencia se obtuvo ejecutando únicamente en una herramienta offline la DLL original de FL 8 (SHA-256 `b7f9f108dc8965ad66b675b4b2d73967c713e0399bc830785f8f7ee290d4e55b`). El plugin distribuido no la carga ni necesita un worker.
 
@@ -20,6 +20,8 @@ Las rutinas de rasterización `00474ce4`, `00474fb4`, `00489d2c` y sus tablas de
 
 Se verificaron clic izquierdo en el gráfico para pausar y clic central para restablecer zoom. El triángulo superior desactiva la entrada visual, reproduciendo el comportamiento observado de FL 8. Los seis controles laterales usan fotogramas de sus estados originales.
 
-Las lecturas con unidades, doble clic izquierdo a cero, menú de edición y barra plegable son ampliaciones solicitadas de la interfaz. La escala y la visibilidad de la barra persisten. Las pruebas cubren también edición sin sufijo de unidad, coma decimal, porcentajes y copia/pegado numérico de los 18 controles sin modificar el portapapeles del usuario durante las pruebas.
+Las lecturas con unidades, doble clic izquierdo para editar y doble clic derecho/botón central a cero, menú de edición y barra plegable son ampliaciones solicitadas de la interfaz. La escala y la visibilidad de la barra persisten. Las pruebas cubren también edición sin sufijo de unidad, coma decimal, porcentajes y copia/pegado numérico de los 18 controles sin modificar el portapapeles del usuario durante las pruebas.
 
 La igualdad visual se establece en el tamaño lógico original para estas referencias concretas. No se afirma una enumeración exhaustiva de todas las entradas IEEE-754, estados, escalas del escritorio o comportamientos del wrapper de cada DAW.
+
+En 0.4.2, por petición del usuario, la curva y el umbral permanecen visibles en COMP sin hover. El caso `comp-nohover` se compara con la referencia original `comp-soft` con hover, que contiene los mismos parámetros; el resto conserva su referencia original. La visibilidad permanente es una ampliación deliberada del comportamiento de FL 8.

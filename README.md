@@ -4,6 +4,8 @@ VST3 estéreo para Windows x64 que reconstruye el comportamiento de Fruity Limit
 
 El audio y la interfaz funcionan dentro del proceso del DAW: **sin FL8Worker, sin abrir FL Studio y sin cargar sus DLL originales**.
 
+La versión **0.4.2** mantiene la curva de transferencia y la línea THRES visibles al seleccionar COMP, incluso sin pasar el ratón. También cambia los gestos: doble clic izquierdo para editar; doble clic derecho o botón central para resetear a cero físico.
+
 La versión **0.4.1** coloca una lectura compacta bajo el control seleccionado, sin el nombre del parámetro.
 
 La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escenas verificadas, incluida la curva de COMP. Añade lectura de valores, edición y copia/pegado en unidades físicas, doble clic izquierdo a cero y barra inferior plegable.
@@ -23,6 +25,10 @@ La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escena
 
 ![Visor con audio](docs/images/analyzer.png)
 
+En COMP, la curva de transferencia y el umbral permanecen visibles; responden a THRES, KNEE y RATIO sin necesidad de hover.
+
+![Curva visible en COMP](docs/images/comp-curve.png)
+
 ![Vista del compresor](docs/images/compressor.png)
 
 ## Controles
@@ -35,9 +41,9 @@ La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escena
 | Rueda sobre una curva | Avanzar una de sus ocho posiciones |
 | Clic en una curva | Abrir el menú de posiciones 1–8 |
 | Rueda sobre calidad o bits | Cambiar la opción del selector |
-| Doble clic izquierdo | Cero físico: 0 dB, 0 ms, 0 %; ratio 1:1 y curvas en su mínimo 1 |
+| Doble clic izquierdo | Editar el valor; la unidad es opcional |
 | Clic derecho sobre knob o recuadro de valor | Reset, Copy value, Paste value, Edit value… y ajuste de la plantilla |
-| Doble clic derecho | Restablecer el valor inicial de la plantilla |
+| Doble clic derecho o pulsar la rueda sobre un control | Cero físico: 0 dB, 0 ms, 0 %; ratio 1:1 y curvas en su mínimo 1 |
 | Clic izquierdo sobre el gráfico | Pausar o reanudar el historial visual; el audio continúa |
 | Clic central sobre el gráfico | Restablecer el zoom a 50 |
 | Flecha inferior junto a los knobs | Ocultar o mostrar la barra de resampling/bits, conservando el reescalado |
