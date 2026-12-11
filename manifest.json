@@ -1,6 +1,6 @@
 {
   "product": "FL8 Retro Limiter Native",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "architecture": "Windows x64 VST3",
   "nativeInProcess": true,
   "workerRequired": false,
@@ -20,12 +20,12 @@
     {
       "file": "Contents/Resources/moduleinfo.json",
       "bytes": 1130,
-      "sha256": "ea6756f1fc71813105c9690e41a6248cff09c4d01bcf569e5525473af0aa2f8f"
+      "sha256": "e0503362a9b27a087e4a097d67d244e75fbac341cb07e8e4f8a69f43ab6b595a"
     },
     {
       "file": "Contents/x86_64-win/FL8 Retro Limiter Native.vst3",
-      "bytes": 9229312,
-      "sha256": "791792974b67128579b368ec3883856bd270c19fa8d67bbc711e00c2313865d7"
+      "bytes": 9228800,
+      "sha256": "b477f2b682015c40e6ce56a92c74acff9ae7f22ce93d2886e8ecf642525a38d7"
     }
   ]
 }

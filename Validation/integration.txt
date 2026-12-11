@@ -1,15 +1,15 @@
 PASS native x64 engine starts without FL Studio or worker
 PASS ratio atlas neutral frame matches original COMP artwork
 PASS reference fixture 44100
-RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0026077 audioSeconds=0.743039 latency=88
+RATE 44100 mismatched=0 maxError=0 renderSeconds=0.0026356 audioSeconds=0.743039 latency=88
 PASS bit-exact original limiter at 44100 Hz
 PASS limiter latency reported 44100
 PASS reference fixture 48000
-RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0032902 audioSeconds=0.682667 latency=96
+RATE 48000 mismatched=0 maxError=0 renderSeconds=0.0025653 audioSeconds=0.682667 latency=96
 PASS bit-exact original limiter at 48000 Hz
 PASS limiter latency reported 48000
 PASS reference fixture 96000
-RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0029059 audioSeconds=0.341333 latency=192
+RATE 96000 mismatched=0 maxError=0 renderSeconds=0.0023355 audioSeconds=0.341333 latency=192
 PASS bit-exact original limiter at 96000 Hz
 PASS limiter latency reported 96000
 PASS original and VST state serialized

@@ -2,11 +2,11 @@
   "pluginval_version": "2.0.0",
   "command": "validate",
   "target": "FL8 Retro Limiter Native.vst3",
-  "start_time": "2026-12-11T12:31:47.332+01:00",
-  "duration_ms": 1126,
+  "start_time": "2026-12-11T12:39:48.067+01:00",
+  "duration_ms": 2979,
   "properties": {
     "plugin_name": "FL8 Retro Limiter Native",
-    "plugin_version": "0.4.0",
+    "plugin_version": "0.4.1",
     "plugin_format": "VST3",
     "plugin_manufacturer": "papielguapo",
     "strictness_level": "5",
@@ -28,19 +28,19 @@
     {
       "name": "Open plugin (cold)",
       "status": "passed",
-      "duration_ms": 203,
+      "duration_ms": 255,
       "messages": []
     },
     {
       "name": "Open plugin (warm)",
       "status": "passed",
-      "duration_ms": 158,
+      "duration_ms": 168,
       "messages": []
     },
     {
       "name": "Plugin info",
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "messages": []
     },
     {
@@ -52,25 +52,25 @@
     {
       "name": "Audio processing",
       "status": "passed",
-      "duration_ms": 14,
+      "duration_ms": 86,
       "messages": []
     },
     {
       "name": "Plugin state",
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "messages": []
     },
     {
       "name": "Automation",
       "status": "passed",
-      "duration_ms": 13,
+      "duration_ms": 65,
       "messages": []
     },
     {
       "name": "Automatable Parameters",
       "status": "passed",
-      "duration_ms": 3,
+      "duration_ms": 9,
       "messages": []
     },
     {
@@ -82,7 +82,7 @@
     {
       "name": "vst3 validator",
       "status": "passed",
-      "duration_ms": 571,
+      "duration_ms": 2193,
       "messages": []
     },
     {
@@ -94,7 +94,7 @@
     {
       "name": "Listing available buses",
       "status": "passed",
-      "duration_ms": 6,
+      "duration_ms": 32,
       "messages": []
     },
     {
@@ -112,13 +112,13 @@
     {
       "name": "Restoring default layout",
       "status": "passed",
-      "duration_ms": 0,
+      "duration_ms": 2,
       "messages": []
     },
     {
       "name": "Bus layout processing",
       "status": "passed",
-      "duration_ms": 157,
+      "duration_ms": 166,
       "messages": []
     }
   ]

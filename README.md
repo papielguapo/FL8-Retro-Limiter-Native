@@ -4,6 +4,8 @@ VST3 estéreo para Windows x64 que reconstruye el comportamiento de Fruity Limit
 
 El audio y la interfaz funcionan dentro del proceso del DAW: **sin FL8Worker, sin abrir FL Studio y sin cargar sus DLL originales**.
 
+La versión **0.4.1** coloca una lectura compacta bajo el control seleccionado, sin el nombre del parámetro.
+
 La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escenas verificadas, incluida la curva de COMP. Añade lectura de valores, edición y copia/pegado en unidades físicas, doble clic izquierdo a cero y barra inferior plegable.
 
 ![Fotogramas corregidos del ratio](docs/images/ratio-frames.png)
@@ -45,7 +47,7 @@ La versión **0.4.0** reproduce el visor original píxel por píxel en 11 escena
 | Pasar el ratón por el visor | Consultar nivel del punto |
 | Esquina inferior derecha | Reescalar la ventana |
 
-El recuadro junto al knob muestra solo el valor y su unidad; el pie incluye también el nombre del control. Sigue disponible con la barra oculta.
+El recuadro pequeño bajo el control seleccionado muestra solo el valor y su unidad. La lectura no incluye el nombre del control y sigue disponible con la barra oculta.
 
 En **Edit value…** y al pegar no hace falta escribir la unidad: `-3` en GAIN significa −3 dB; `120` en REL significa 120 ms; `4.3` en RATIO significa 4.3:1; `25` en KNEE significa 25 %. También se aceptan unidades explícitas y coma decimal. Los valores se ajustan a la resolución nativa del control. Copy value conserva precisión adicional para que el pegado no pierda el ajuste.
 

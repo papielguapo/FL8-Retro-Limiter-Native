@@ -1,4 +1,4 @@
-# Visor nativo 0.4.0
+# Visor nativo 0.4.1
 
 La referencia se obtuvo ejecutando únicamente en una herramienta offline la DLL original de FL 8 (SHA-256 `b7f9f108dc8965ad66b675b4b2d73967c713e0399bc830785f8f7ee290d4e55b`). El plugin distribuido no la carga ni necesita un worker.
 
